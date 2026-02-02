@@ -42,3 +42,44 @@ katana.rotation.x = -Math.PI * 0.35;
 katana.rotation.z = -0.2;            
 
 camera.add(katana)
+
+const clock = new THREE.Clock()
+
+function animate() {
+    requestAnimationFrame(animate)
+    const elapsedTime = clock.getElapsedTime()
+    const loopTime = elapsedTime % 8; 
+    
+    if (loopTime < 4) {
+        
+        const progress = loopTime / 4;
+        camera.position.z = THREE.MathUtils.lerp(80, 0, progress)
+        camera.position.y = 2;
+        camera.lookAt(0, 2, -100)
+
+        
+        katana.position.y = -0.5 + Math.sin(elapsedTime * 15) * 0.02;
+        katana.position.x = 0.6 + Math.cos(elapsedTime * 15) * 0.01;
+    } else {
+        
+        const progress = (loopTime - 4) / 4;
+        camera.position.y = THREE.MathUtils.lerp(2, 80, progress)
+        camera.position.z = THREE.MathUtils.lerp(0, 0.1, progress)
+        camera.lookAt(0, 0, 0)
+
+        
+        katana.position.y = -0.5;
+    }
+
+    renderer.render(scene, camera)
+}
+
+animate()
+
+window.addEventListener('resize', () => {
+    sizes.w = window.innerWidth;
+    sizes.h = window.innerHeight;
+    camera.aspect = sizes.w / sizes.h;
+    camera.updateProjectionMatrix()
+    renderer.setSize(sizes.w, sizes.h)
+})
